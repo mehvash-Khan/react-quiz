@@ -2,11 +2,12 @@ import { useState } from "react";
 import type { Question } from "../Question";
 import NextButton from "./NextButton";
 
-export default function QuestionCard(props: { question: Question, currentIndex: number, setCurrentIndex }) {
-let [selectedIndex,setSelectedIndex] = useState<number|null>(null)
-
-
-
+export default function QuestionCard(props: {
+  question: Question;
+  currentIndex: number;
+  setCurrentIndex;
+}) {
+  let [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   return (
     <div className="p-4 m-5 border bg-gray-300 rounded-2xl mx-auto w-3xl">
@@ -22,8 +23,18 @@ let [selectedIndex,setSelectedIndex] = useState<number|null>(null)
         </button>
       ))}
 
-      <NextButton name="Previous" index={props.currentIndex} correctIndex={props.question.correctIndex}  setCurrentIndex={props.setCurrentIndex}/>
-      <NextButton name="Next" index={props.currentIndex} correctIndex={props.question.correctIndex}  setCurrentIndex={props.setCurrentIndex}/>
+      <NextButton
+        name="Previous"
+        index={props.currentIndex}
+        correctIndex={props.question.correctIndex}
+        setCurrentIndex={props.setCurrentIndex}
+      />
+      <NextButton
+        name="Next"
+        index={props.currentIndex}
+        correctIndex={props.question.correctIndex}
+        setCurrentIndex={props.setCurrentIndex}
+      />
     </div>
   );
 }
