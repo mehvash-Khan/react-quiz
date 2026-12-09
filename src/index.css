@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+
+
+@utility selected {
+  @apply bg-blue-500
+
+  &:hover {
+    @apply bg-blue-500;
+  }
+}
