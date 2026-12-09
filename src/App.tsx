@@ -1,28 +1,14 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import QuestionCard from './components/QuestionCard'
-
-const question = {
-  
-    id: 1,
-    text: 'What does console.log("10" + 5) print?',
-    options: ["15", '"105"', "5", "An error"],
-    correctIndex: 1,
-  
-}
+import QuestionCard from "./components/QuestionCard";
+import { questions } from "./Question";
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  let currentIndex = 0;
   return (
     <>
-      <QuestionCard question={question}
-     />
+      <h1 className="text-center text-6xl p-5">TAKE THE QUIZ</h1>
+      <QuestionCard question={questions[currentIndex]} />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
