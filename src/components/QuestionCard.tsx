@@ -1,20 +1,31 @@
 import { useState } from "react";
 import type { Question } from "../Question";
-import NextButton from "./NextButton";
+import Button from "./Button";
 
 export default function QuestionCard(props: {
   question: Question;
-  currentIndex: number;
-  setCurrentIndex;
+  questionIndex: number;
+  setQuestionIndex;
 }) {
   let [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  let [score, setScore] = useState(
+    Number(JSON.parse(localStorage.getItem("score"))),
+  );
+
+  const calculateScore = (answerIndex) => {
+    if (answerIndex === props.question.correctIndex) {
+      setScore(score + 1);
+      localStorage.setItem("score", JSON.stringify(score));
+    }
+  };
 
   return (
     <div className="p-4 m-5 border bg-gray-300 rounded-2xl mx-auto w-3xl">
       <h3 className="">{props.question.text}</h3>
       {props.question.options.map((answer, index) => (
         <button
-          className={`hover:bg-gray-100 rounded-3xl w-full bg-white my-2 px-4 py-2 list-none text-left ${selectedIndex == index && "selected"}`}
+          className={` rounded-3xl w-full bg-white my-2 px-4 py-2 list-none text-left ${selectedIndex == index ? "selected" : "bg-white hover:bg-gray-100"}`}
           key={answer.id}
           onClick={() => setSelectedIndex(index)}
         >
@@ -23,17 +34,21 @@ export default function QuestionCard(props: {
         </button>
       ))}
 
-      <NextButton
-        name="Previous"
-        index={props.currentIndex}
-        correctIndex={props.question.correctIndex}
-        setCurrentIndex={props.setCurrentIndex}
+      <Button
+        label="Previous"
+        onClick={() => {
+          props.setQuestionIndex(props.questionIndex - 1);
+          setSelectedIndex(null);
+        }}
       />
-      <NextButton
-        name="Next"
-        index={props.currentIndex}
-        correctIndex={props.question.correctIndex}
-        setCurrentIndex={props.setCurrentIndex}
+
+      <Button
+        label="Next"
+        onClick={() => {
+          props.setQuestionIndex(props.questionIndex + 1);
+          calculateScore(selectedIndex);
+          setSelectedIndex(null);
+        }}
       />
     </div>
   );
