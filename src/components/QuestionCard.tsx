@@ -15,8 +15,9 @@ export default function QuestionCard(props: {
 
   const calculateScore = (answerIndex) => {
     if (answerIndex === props.question.correctIndex) {
-      setScore(score + 1);
-      localStorage.setItem("score", JSON.stringify(score));
+        const newScore = score+1
+      setScore(newScore);
+      localStorage.setItem("score", JSON.stringify(newScore));
     }
   };
 

@@ -1,15 +1,22 @@
 import { useEffect, useState } from "react";
+import QuizEnd from "./QuizEnd";
 
-export default function Timer(props: { time: number }) {
+export default function Timer(props: { time: number, onTimeUp }) {
   const [timeLeft, setTimeLeft] = useState<number>(props.time);
 
   useEffect(() => {
     if (timeLeft === 0) return;
-
-    let timeId = setTimeout(() => {
+    const timeId = setTimeout(() => {
       setTimeLeft(timeLeft - 1);
     }, 1000);
+
+    return () => clearTimeout(timeId);
   }, [timeLeft]);
 
-  return <>Timer : {props.time}</>;
+
+  if(timeLeft === 0 ){
+    props.onTimeUp();
+    
+  }
+  return <>Timer : {timeLeft}</>;
 }
