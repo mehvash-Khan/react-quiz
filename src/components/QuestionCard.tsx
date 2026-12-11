@@ -30,19 +30,15 @@ export default function QuestionCard({
         label="Previous"
         onClick={() => {
           
-         correctAnswers = {...correctAnswers, [currentQuestionId]: selectedAnswer }
-         setCorrectAnswers(correctAnswers);
-         setSelectedAnswer(correctAnswers[currentQuestionId])
-          
-          setCurrentQuestionId(currentQuestionId - 1);
+          correctAnswers = {...correctAnswers, [currentQuestionId]: selectedAnswer }
+          setCorrectAnswers(correctAnswers??null);
+
+          let currentId = currentQuestionId - 1
+          setSelectedAnswer(correctAnswers[currentId])
+
+          setCurrentQuestionId(currentId)
             
          
-
-          
-     
-          console.log(correctAnswers)
-         
-          console.log(currentQuestionId)
           
           
           
@@ -52,18 +48,14 @@ export default function QuestionCard({
       <Button
         label="Next"
         onClick={() => {
-          console.log(currentQuestionId)
-          if(!correctAnswers[currentQuestionId]){
-            setSelectedAnswer(null)
-          }
-          
           correctAnswers = {...correctAnswers, [currentQuestionId]: selectedAnswer }
-          setCorrectAnswers(correctAnswers);
-          console.log(correctAnswers)
-         
-          setSelectedAnswer(correctAnswers[currentQuestionId])
+          setCorrectAnswers(correctAnswers??null);
+
+          let currentId = currentQuestionId + 1
+          setSelectedAnswer(correctAnswers[currentId])
+
+          setCurrentQuestionId(currentId)
            
-           setCurrentQuestionId(currentQuestionId +1);
         }}
       />
     </div>
