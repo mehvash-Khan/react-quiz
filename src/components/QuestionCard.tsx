@@ -1,34 +1,25 @@
 import { useState } from "react";
+import type { questions } from "../Question";
 import type { Question } from "../Question";
+
 import Button from "./Button";
 
-export default function QuestionCard(props: {
-  question: Question;
-  questionIndex: number;
-  setQuestionIndex;
+export default function QuestionCard({
+  question,
+  currentQuestionId,
+  setCurrentQuestionId,
+  correctAnswers,
+  setCorrectAnswers,
 }) {
-  let [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-
-  let [score, setScore] = useState(
-    Number(JSON.parse(localStorage.getItem("score"))),
-  );
-
-  const calculateScore = (answerIndex) => {
-    if (answerIndex === props.question.correctIndex) {
-        const newScore = score+1
-      setScore(newScore);
-      localStorage.setItem("score", JSON.stringify(newScore));
-    }
-  };
-
+  let [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   return (
     <div className="p-4 m-5 border bg-gray-300 rounded-2xl mx-auto w-3xl">
-      <h3 className="">{props.question.text}</h3>
-      {props.question.options.map((answer, index) => (
+      <h3 className="">{question.text}</h3>
+      {question.options.map((answer, index) => (
         <button
-          className={` rounded-3xl w-full bg-white my-2 px-4 py-2 list-none text-left ${selectedIndex == index ? "selected" : "bg-white hover:bg-gray-100"}`}
+          className={` rounded-3xl w-full bg-white my-2 px-4 py-2 list-none text-left ${index == selectedAnswer ? "selected" : "bg-white hover:bg-gray-100"}`}
           key={answer.id}
-          onClick={() => setSelectedIndex(index)}
+          onClick={() => setSelectedAnswer(index)}
         >
           {" "}
           {answer}
@@ -38,17 +29,41 @@ export default function QuestionCard(props: {
       <Button
         label="Previous"
         onClick={() => {
-          props.setQuestionIndex(props.questionIndex - 1);
-          setSelectedIndex(null);
+          
+         correctAnswers = {...correctAnswers, [currentQuestionId]: selectedAnswer }
+         setCorrectAnswers(correctAnswers);
+         setSelectedAnswer(correctAnswers[currentQuestionId])
+          
+          setCurrentQuestionId(currentQuestionId - 1);
+            
+         
+
+          
+     
+          console.log(correctAnswers)
+         
+          console.log(currentQuestionId)
+          
+          
+          
         }}
       />
 
       <Button
         label="Next"
         onClick={() => {
-          props.setQuestionIndex(props.questionIndex + 1);
-          calculateScore(selectedIndex);
-          setSelectedIndex(null);
+          console.log(currentQuestionId)
+          if(!correctAnswers[currentQuestionId]){
+            setSelectedAnswer(null)
+          }
+          
+          correctAnswers = {...correctAnswers, [currentQuestionId]: selectedAnswer }
+          setCorrectAnswers(correctAnswers);
+          console.log(correctAnswers)
+         
+          setSelectedAnswer(correctAnswers[currentQuestionId])
+           
+           setCurrentQuestionId(currentQuestionId +1);
         }}
       />
     </div>

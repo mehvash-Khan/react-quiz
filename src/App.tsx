@@ -5,31 +5,53 @@ import ScoreCard from "./components/ScoreCard";
 import Timer from "./components/Timer";
 import { questions } from "./Question";
 
-localStorage.setItem("score", JSON.stringify(0));
-
 function App() {
-  let [questionIndex, setQuestionIndex] = useState(0);
+  let [currentQuestionId, setCurrentQuestionId] = useState(1);
   let [error, setError] = useState(null);
-  let [quizState,setQuizState] =useState("open")
-  let time = 15;
+  let [quizState, setQuizState] = useState("open");
+  let [correctAnswers, setCorrectAnswers] = useState({});
+  let [score, setScore] = useState(null);
 
-  if (!questions[questionIndex]) {
+  let time = 6009000;
+
+  function calculateScore() {
+   
+   
+   let scoreCount=  questions.reduce((count, question)=>{
+    console.log(correctAnswers)
+        if (question.correctIndex === correctAnswers[question.id])
+          return count+1
+    
+    return count;
+   }
+    ,0)
+    
+    setScore(scoreCount);
+
+  }
+
+  if (!questions[currentQuestionId] && quizState !== "close") {
     setQuizState("close");
+    calculateScore();
   }
 
   if (quizState === "close")
     return (
-      <QuizEnd />
+      <>
+        <QuizEnd score={score} />
+      </>
     );
   else {
     return (
       <>
         <h1 className="text-center text-6xl p-5">TAKE THE QUIZ</h1>
-        <Timer time={15} onTimeUp={()=> setQuizState("close")} />
+        <Timer time={time} onTimeUp={() => setQuizState("close")} />
         <QuestionCard
-          question={questions[questionIndex]}
-          questionIndex={questionIndex}
-          setQuestionIndex={setQuestionIndex}
+          question={questions[currentQuestionId-1]}
+          currentQuestionId={currentQuestionId}
+          setCurrentQuestionId={setCurrentQuestionId}
+          correctAnswers={correctAnswers}
+          setCorrectAnswers={setCorrectAnswers}
         />
       </>
     );
