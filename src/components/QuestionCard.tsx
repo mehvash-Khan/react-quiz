@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { questions } from "../Question";
 import Button from "./Button";
 
 export default function QuestionCard({
@@ -10,6 +10,7 @@ export default function QuestionCard({
   setCorrectAnswers,
 }) {
   let [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  console.log(currentQuestionId)
   return (
     <div className="p-4 m-5 border bg-gray-300 rounded-2xl mx-auto w-3xl">
       <h3 className="">{question.text}</h3>
@@ -25,30 +26,29 @@ export default function QuestionCard({
       ))}
 
       <Button
-        disabled={question[currentQuestionId-1]}
+        disabled={currentQuestionId === 1}
+       
         label="Previous"
         onClick={() => {
           
-          correctAnswers = {...correctAnswers, [currentQuestionId]: selectedAnswer }
-          setCorrectAnswers(correctAnswers);
+          let updated = {...correctAnswers, [currentQuestionId]: selectedAnswer }
+          setCorrectAnswers(updated);
 
           let currentId = currentQuestionId - 1
           setSelectedAnswer(correctAnswers[currentId]??null)
 
           setCurrentQuestionId(currentId)
-              
-          
           
         }}
       />
 
       <Button
-        disabled={question[currentQuestionId+1]}
+        disabled={!questions[currentQuestionId]}
         label="Next"
         onClick={() => {
           
-          correctAnswers = {...correctAnswers, [currentQuestionId]: selectedAnswer }
-          setCorrectAnswers(correctAnswers);
+          let updated  = {...correctAnswers, [currentQuestionId]: selectedAnswer }
+          setCorrectAnswers(updated);
 
           let currentId = currentQuestionId + 1
           setSelectedAnswer(correctAnswers[currentId]??null)

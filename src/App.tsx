@@ -16,7 +16,7 @@ function App() {
   let [correctAnswers, setCorrectAnswers] = useState({});
   
 
-  let time = 10;
+  let time = 100000;
 
   function calculateScore() {
 
