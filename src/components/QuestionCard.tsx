@@ -43,8 +43,8 @@ export default function QuestionCard({
       />
 
       <Button
-        disabled={!questions[currentQuestionId]}
-        label="Next"
+        disabled={false}
+        label={questions[currentQuestionId] ? "Next" : "Finish"}
         onClick={() => {
           
           let updated  = {...correctAnswers, [currentQuestionId]: selectedAnswer }

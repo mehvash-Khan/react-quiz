@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import QuizEnd from "./QuizEnd";
+
 
 export default function Timer(props: { time: number, onTimeUp }) {
   const [timeLeft, setTimeLeft] = useState<number>(props.time);
