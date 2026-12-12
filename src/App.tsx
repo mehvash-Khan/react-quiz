@@ -1,33 +1,33 @@
 import { useState } from "react";
 import QuestionCard from "./components/QuestionCard";
 import QuizEnd from "./components/QuizEnd";
-import ScoreCard from "./components/ScoreCard";
+
+
 import Timer from "./components/Timer";
 import { questions } from "./Question";
 
 function App() {
-  let [currentQuestionId, setCurrentQuestionId] = useState(1);
-  let [error, setError] = useState("");
-  let [quizState, setQuizState] = useState("open");
-  let [correctAnswers, setCorrectAnswers] = useState({});
-  let [score, setScore] = useState(0);
 
-  let time = 500000;
+
+  let [currentQuestionId, setCurrentQuestionId] = useState(1);
+
+  type Status = 'open' | 'close' | 'timeUp' | 'error';
+  let [quizState, setQuizState] = useState<Status>("open");
+  let [correctAnswers, setCorrectAnswers] = useState({});
+  
+
+  let time = 10;
 
   function calculateScore() {
-   
-   
+
    let scoreCount=  questions.reduce((count, question)=>{
-    console.log(correctAnswers)
         if (question.correctIndex === correctAnswers[question.id])
           return count+1
     
     return count;
    }
     ,0)
-    
-    setScore(scoreCount);
-
+    return scoreCount;
   }
 
   if (!questions[currentQuestionId-1] && quizState !== "close") {
@@ -35,18 +35,34 @@ function App() {
     calculateScore();
   }
 
-  if (quizState === "close" || error)
+  if (quizState === "close")
+  {
+  
     return (
       <>  
-        <div className="text-center text-6xl p-5">{error}</div>
-        <QuizEnd score={score} />
-      </>
+        <div className="text-center text-6xl p-5">QUIZ FINISHED</div>
+        <QuizEnd score={calculateScore()} />
+    
+      </> 
     );
+  }
+    else if(quizState === "timeUp")
+    { 
+      return (
+        <>  
+        <div className="text-center text-6xl p-5">Time UP</div>
+        <QuizEnd score={calculateScore()} />
+      </>
+      )
+    }
   else {
     return (
       <>
         <h1 className="text-center text-6xl p-5">TAKE THE QUIZ</h1>
-        <Timer time={time} setError={setError} onTimeUp={() => setQuizState("close")} />
+        <Timer time={time} onTimeUp={() => {
+          setQuizState("timeUp");
+        }
+         } />
         <QuestionCard
           question={questions[currentQuestionId-1]}
           currentQuestionId={currentQuestionId}

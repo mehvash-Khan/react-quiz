@@ -1,6 +1,4 @@
 import { useState } from "react";
-import type { questions } from "../Question";
-import type { Question } from "../Question";
 
 import Button from "./Button";
 
@@ -27,6 +25,7 @@ export default function QuestionCard({
       ))}
 
       <Button
+        disabled={question[currentQuestionId-1]}
         label="Previous"
         onClick={() => {
           
@@ -37,17 +36,17 @@ export default function QuestionCard({
           setSelectedAnswer(correctAnswers[currentId]??null)
 
           setCurrentQuestionId(currentId)
-            
-         
-          
+              
           
           
         }}
       />
 
       <Button
+        disabled={question[currentQuestionId+1]}
         label="Next"
         onClick={() => {
+          
           correctAnswers = {...correctAnswers, [currentQuestionId]: selectedAnswer }
           setCorrectAnswers(correctAnswers);
 
